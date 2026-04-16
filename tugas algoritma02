@@ -1,0 +1,30 @@
+mahasiswa = [
+    {"nama": "Marya", "nim": "101", "nilai": (80, 75, 90)},
+    {"nama": "Vira", "nim": "102", "nilai": (85, 88, 82)},
+    {"nama": "Hida", "nim": "103", "nilai": (70, 95, 85)}
+]
+
+print("=== DATA NILAI MAHASISWA ===")
+
+nilai_tertinggi_global = 0
+nama_mahasiswa_terbaik = ""
+
+for mhs in mahasiswa:
+    nama = mhs["nama"]
+    nim = mhs["nim"]
+    nilai_tuple = mhs["nilai"]
+    
+    rata_rata = sum(nilai_tuple) / len(nilai_tuple)
+    
+    print(f"Nama: {nama} ({nim})")
+    print(f"Nilai: {nilai_tuple}")
+    print(f"Rata-rata: {rata_rata:.2f}")
+    print("-" * 25)
+    
+    maks_mhs = max(nilai_tuple)
+    if maks_mhs > nilai_tertinggi_global:
+        nilai_tertinggi_global = maks_mhs
+        nama_mahasiswa_terbaik = nama
+
+print(f"Mahasiswa dengan nilai tertinggi adalah {nama_mahasiswa_terbaik}")
+print(f"dengan skor: {nilai_tertinggi_global}")
